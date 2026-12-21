@@ -73,7 +73,6 @@ textarea{min-height:52px;resize:vertical}
 .game b{font-size:16px}.game span{font-size:13px;color:var(--mut)}
 .q .src{font-size:12px;color:var(--mut);margin-bottom:6px}
 .tag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;background:var(--lavbg);color:var(--lav);margin-right:6px}
-.tag.ia{background:var(--mentabg);color:var(--mentad)}
 .q p{margin:6px 0}
 .alts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
 .alt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:52px;border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:12px 14px}
@@ -83,4 +82,671 @@ textarea{min-height:52px;resize:vertical}
 .alt.sel{border-color:var(--lav);background:var(--lavbg)}
 .alt[disabled]{cursor:default}
 .ce{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.ce .alt{justify-content:center;font-weight:600;font
+.ce .alt{justify-content:center;font-weight:600;font-size:17px;min-height:64px;align-items:center}
+.fb{margin-top:14px;border-radius:18px;padding:14px;background:var(--mentabg);font-size:15px}
+.fb.erro{background:var(--nobg)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mut);font-weight:500}
+.timer{height:6px;border-radius:99px;background:var(--card2);overflow:hidden;margin-top:12px}
+.timer i{display:block;height:100%;background:var(--menta);width:100%}
+.big{font-size:22px;font-weight:500;line-height:1.35;margin:14px 0 4px}
+.pares{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pares .col{display:flex;flex-direction:column;gap:10px}
+.pares .alt{font-size:14px;min-height:56px;align-items:center}
+.vazio{text-align:center;color:var(--mut);padding:26px 10px}
+.vazio .v{font-size:44px;font-weight:300;color:var(--ink)}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:14px;margin:8px 0}
+nav.tabs{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:5;display:flex;justify-content:center}
+nav.tabs .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px;width:100%;background:var(--card);border-radius:26px;box-shadow:0 10px 34px light-dark(rgba(55,85,135,.22),rgba(0,0,0,.5));padding:4px}
+nav.tabs button{border:0;background:transparent;min-height:58px;font-size:12px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:22px}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button[aria-current=page]{color:var(--mentad);background:var(--mentabg)}
+.dlg{position:fixed;inset:0;background:rgba(15,22,38,.45);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg .card{max-width:460px;width:100%;margin:0;max-height:90vh;overflow:auto}
+.aviso{font-size:13px;color:var(--mut)}
+.nota{font-size:12px;color:var(--mut);margin-top:10px}
+.lvl{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;margin-top:8px}.lvl i{display:block;height:100%;background:var(--menta)}
+@media (prefers-reduced-motion:no-preference){.lvl i,.timer i{transition:width .3s linear}}
+
+/* ---- Prisma, o mascote ---- */
+.palco{background:#06080E;color:#EEF2FF;border-radius:var(--r);margin:14px 0;box-shadow:var(--sh);overflow:hidden}
+.palco .pbtn{display:flex;justify-content:center;align-items:flex-end;width:100%;height:150px;border:0;padding:0 0 6px;overflow:hidden;cursor:pointer;background:radial-gradient(ellipse at 50% 100%,rgba(140,120,255,.16),transparent 62%)}
+.anda{display:inline-block;animation:patrulha 18s ease-in-out infinite}
+@keyframes patrulha{0%{transform:translateX(-90px) scaleX(1)}46%{transform:translateX(90px) scaleX(1)}50%{transform:translateX(90px) scaleX(-1)}96%{transform:translateX(-90px) scaleX(-1)}100%{transform:translateX(-90px) scaleX(1)}}
+.palco .fala{padding:2px 20px 18px}
+.palco .fala b{font-size:15px}
+.palco .fala p{margin:4px 0;font-size:15px;color:#D9E0F5}
+.palco .fala span{font-size:12px;color:#8C96B5}
+.disco{width:var(--d,130px);height:var(--d,130px);border-radius:50%;background:#06080E;display:grid;place-items:center;margin:0 auto 10px;overflow:hidden;flex:none}
+.fb{display:flow-root}
+.fb .disco{float:left;margin:0 12px 4px 0}
+.pr{overflow:visible;display:block}
+.pr .c,.pr .pe,.pr .ch,.pr .ol{transform-box:fill-box}
+.pr .c{transform-origin:50% 100%}
+.pr .pe{transform-origin:50% 0;animation:passo var(--t,1s) ease-in-out infinite}
+.pr .pe2{animation-delay:calc(var(--t,1s) / -2)}
+.pr .ch{transform-origin:50% 50%}
+.pr .ol{transform-origin:50% 50%;animation:pisca 4.2s infinite}
+@keyframes pisca{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@keyframes passo{0%,100%{transform:rotate(calc(var(--a,10) * 1deg))}50%{transform:rotate(calc(var(--a,10) * -1deg))}}
+@keyframes sombra{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.82);opacity:.55}}
+.pr.w1,.pr.w2,.pr.w3,.pr.w4{--t:1s}
+.pr.w1 .ch,.pr.w2 .ch,.pr.w3 .ch,.pr.w4 .ch{animation:sombra var(--t) ease-in-out infinite}
+.pr.w1{--t:1.3s;--a:9}.pr.w1 .c{animation:w1 1.3s ease-in-out infinite}
+@keyframes w1{0%,100%{transform:translateY(0) rotate(-2deg)}25%,75%{transform:translateY(-2px) rotate(0)}50%{transform:translateY(0) rotate(2deg)}}
+.pr.w2{--t:.72s;--a:24}.pr.w2 .c{animation:w2 .72s ease-in-out infinite}
+@keyframes w2{0%,50%,100%{transform:translateY(0) scale(1.07,.93)}25%,75%{transform:translateY(-11px) scale(.95,1.06)}}
+.pr.w3{--t:.95s;--a:30}.pr.w3 .c{animation:w3 .95s ease-in-out infinite}
+@keyframes w3{0%,100%{transform:translateY(0) rotate(-6deg)}25%,75%{transform:translateY(-5px) rotate(0)}50%{transform:translateY(0) rotate(6deg)}}
+.pr.w4{--t:1s;--a:26;animation:arco 5s linear infinite}.pr.w4 .c{animation:w4 1s ease-in-out infinite}
+@keyframes w4{0%,100%{transform:translate(-5px,0) rotate(-10deg)}25%,75%{transform:translate(0,-8px) rotate(0) scale(.96,1.05)}50%{transform:translate(5px,0) rotate(10deg)}}
+@keyframes arco{to{filter:hue-rotate(360deg)}}
+.pr.hop .pe,.pr.sad .pe,.pr.think .pe,.pr.party .pe{animation:none}
+.pr.hop .c{animation:hop 1.1s cubic-bezier(.3,.7,.4,1) infinite}
+.pr.hop .ch{animation:sombraHop 1.1s cubic-bezier(.3,.7,.4,1) infinite}
+@keyframes hop{0%{transform:translateY(0) scale(1.12,.88)}20%{transform:translateY(-6px) scale(.9,1.12)}45%{transform:translateY(-28px) scale(.96,1.04)}70%{transform:translateY(0) scale(1.14,.86)}85%,100%{transform:translateY(0) scale(1)}}
+@keyframes sombraHop{0%,85%,100%{transform:scale(1)}45%{transform:scale(.55);opacity:.35}}
+.pr.sad{filter:saturate(.7)}
+.pr.sad .c{animation:triste 2.6s ease-in-out infinite}
+@keyframes triste{0%,100%{transform:translateY(3px) scale(1.04,.93) rotate(-3deg)}50%{transform:translateY(3px) scale(1.04,.93) rotate(3deg)}}
+.pr.think .c{animation:pensa 2s ease-in-out infinite}
+@keyframes pensa{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-3px)}}
+.pr.party{animation:arco 3s linear infinite}
+.pr.party .c{transform-origin:50% 60%;animation:festa 1.4s ease-in-out infinite}
+@keyframes festa{0%{transform:translateY(0) rotate(0) scale(1.1,.9)}35%{transform:translateY(-30px) rotate(180deg) scale(1)}65%{transform:translateY(-12px) rotate(360deg)}85%,100%{transform:translateY(0) rotate(360deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.pr,.pr *,.anda{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap"><header class="topo"><div><h1>Estudo IFG TAE</h1><p>Assistente em Administração · Jataí</p></div><div class="xp" id="xp" aria-live="polite"></div></header></div>
+<main class="wrap" id="app"></main>
+<nav class="tabs" aria-label="Seções"><div class="in" id="nav"></div></nav>
+<div id="dlg"></div>
+<p class="wrap nota" id="sync" style="text-align:center;margin:0 auto 8px">Salvo neste aparelho</p>
+
+<script>
+window.addEventListener('error', function(e){
+  var el = document.getElementById('app');
+  if(el && !el.dataset.ready){
+    el.innerHTML = '<section class="card"><h2>Erro ao iniciar</h2><p class="aviso">' + String(e.message || 'Erro de script') + '</p></section>';
+  }
+});
+{
+const PROVA = new Date(2027, 1, 14);
+const DRIVE_PASTA = 'https://drive.google.com/drive/folders/1nuc0FsA6APVJmGsyBYF8o3WZDw0SW7iG';
+const MAPAS = 'https://claude.ai/artifact/3CaHUTUF35cjPnTx9b7uW1';
+const GEMINI = 'https://gemini.google.com/app';
+
+const TOP = [
+ {id:'e1',a:'esp',t:'Comunicações oficiais',d:'Redação oficial, atos normativos, comunicações e formas de tratamento.',link:DRIVE_PASTA,linkLabel:'Port + Redação Oficial · Simplificada 15'},
+ {id:'e2',a:'esp',t:'Arquivologia e gestão documental',d:'Gestão, classificação e avaliação de documentos; protocolo e processos internos.',link:DRIVE_PASTA,linkLabel:'Pasta do Drive · Específicos'},
+ {id:'e3',a:'esp',t:'Administração Geral · Introdução',d:'Conceito de administração; habilidades, competências e papéis do administrador; processos administrativos.',link:DRIVE_PASTA,linkLabel:'Administração Geral · Simplificada 00'},
+ {id:'e4',a:'esp',t:'Administração Geral · Bloco 05',d:'Comportamento organizacional, liderança, comunicação e dinâmica de grupos.',link:DRIVE_PASTA,linkLabel:'Administração Geral · Simplificada 05'},
+ {id:'e5',a:'esp',t:'Administração Geral · Bloco 06',d:'Administração de pessoas, motivação, equipes e avaliação de desempenho.',link:DRIVE_PASTA,linkLabel:'Administração Geral · Simplificada 06'},
+ {id:'e6',a:'esp',t:'Administração Geral · Bloco 07',d:'Planejamento, organização, direção e controle aplicados.',link:DRIVE_PASTA,linkLabel:'Administração Geral · Simplificada 07'},
+ {id:'e7',a:'esp',t:'Recursos materiais e patrimoniais',d:'Adm Rec Mat: compras, estoques, gestão patrimonial e componentes da logística.',link:DRIVE_PASTA,linkLabel:'Adm Rec Mat · Simplificadas 01, 03, 04, 05 e 08'},
+ {id:'e9',a:'esp',t:'Administração financeira',d:'Execução orçamentária; empenho, liquidação e pagamento; DRE, fluxo de caixa e balanço patrimonial.',mapa:'Mapa 015 e 015-A'},
+ {id:'l1',a:'leg',t:'CF/88 · Administração Pública',d:'Título III, Capítulo VII (arts. 37 a 43): princípios, cargos, servidores.',link:DRIVE_PASTA,linkLabel:'Pasta Legislação · Simplificada 14'},
+ {id:'l2',a:'leg',t:'CF/88 · Educação, Ciência e Tecnologia',d:'Título VIII, Capítulos III e IV: educação, cultura, desporto, ciência e tecnologia.',link:DRIVE_PASTA,linkLabel:'Pasta Legislação · Simplificada 15'},
+ {id:'l3',a:'leg',t:'Lei 8.112/1990',d:'Regime jurídico dos servidores federais: provimento, posse, exercício, estágio, direitos, deveres, penalidades.',link:DRIVE_PASTA,linkLabel:'Pasta Legislação · Aula 00',mapa:'Mapa 026'},
+ {id:'l4',a:'leg',t:'Decreto 1.171/1994',d:'Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal.',link:DRIVE_PASTA,linkLabel:'Pasta Legislação · Simplificada 05'},
+ {id:'l5',a:'leg',t:'Lei 9.394/1996 (LDB)',d:'Lei de Diretrizes e Bases da Educação Nacional (lei seca).',link:'https://www.planalto.gov.br/ccivil_03/leis/l9394.htm',linkLabel:'Ler no Planalto (LDB)'},
+ {id:'l6',a:'leg',t:'Lei 11.892/2008',d:'Rede Federal de Educação Profissional e criação dos Institutos Federais (lei seca).',link:'https://www.planalto.gov.br/ccivil_03/_ato2007-2010/2008/lei/l11892.htm',linkLabel:'Ler no Planalto (Lei 11.892)'},
+ {id:'l7',a:'leg',t:'Lei 11.091/2005',d:'Plano de Carreira dos Técnico-Administrativos em Educação (PCCTAE).',link:DRIVE_PASTA,linkLabel:'Pasta Legislação · Aula 16'},
+ {id:'l8',a:'leg',t:'Lei 12.527/2011 (LAI)',d:'Lei de Acesso à Informação.',link:DRIVE_PASTA,linkLabel:'Pasta Legislação · Aula 03'},
+ {id:'l9',a:'leg',t:'Lei 13.709/2018 (LGPD)',d:'Lei Geral de Proteção de Dados Pessoais (lei seca).',link:'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm',linkLabel:'Ler no Planalto (LGPD)'},
+ {id:'l10',a:'leg',t:'Lei 14.133/2021',d:'Licitações e contratos administrativos.',link:DRIVE_PASTA,linkLabel:'Pasta Compras · Simplificadas 00, 01 e 02'},
+ {id:'l11',a:'leg',t:'Lei 9.784/1999',d:'Processo administrativo no âmbito federal.',link:DRIVE_PASTA,linkLabel:'Pasta Legislação · Aula 01'},
+ {id:'l12',a:'leg',t:'Lei 8.429/1992',d:'Improbidade administrativa.',link:DRIVE_PASTA,linkLabel:'Pasta Legislação · Aula 02'}
+];
+const TOPM = Object.fromEntries(TOP.map(t=>[t.id,t]));
+
+const RELAMPAGO = [
+ ['r1','l3',0,'A investidura em cargo público ocorre com a nomeação.','Ocorre com a posse (Lei 8.112, art. 7º).'],
+ ['r2','l3',1,'Reversão é o retorno à atividade do servidor aposentado.','Lei 8.112, art. 25.'],
+ ['r3','l3',0,'O servidor tem 30 dias, contados da posse, para entrar em exercício.','São 15 dias (art. 15, §1º). Os 30 dias são o prazo da posse.'],
+ ['r4','l3',1,'Se o nomeado não tomar posse no prazo, o ato de provimento será tornado sem efeito.','Lei 8.112, art. 13, §6º.'],
+ ['r5','l3',0,'O empossado que não entra em exercício no prazo é demitido.','É exonerado (art. 15, §2º). Demissão é penalidade.'],
+ ['r6','l3',0,'Indenizações se incorporam ao vencimento depois de 10 anos de recebimento.','Indenizações nunca se incorporam (art. 49, §1º).'],
+ ['r7','l3',1,'A pena de suspensão não pode passar de 90 dias.','Lei 8.112, art. 130.'],
+ ['r8','l3',0,'Abandono de cargo é a ausência intencional por mais de 15 dias consecutivos.','São mais de 30 dias consecutivos (art. 138).'],
+ ['r9','l3',1,'Inassiduidade habitual é faltar sem causa justificada por 60 dias, interpoladamente, em 12 meses.','Lei 8.112, art. 139.'],
+ ['r10','l3',1,'A ação disciplinar prescreve em 180 dias quanto à advertência.','Lei 8.112, art. 142, III.'],
+ ['r11','e9',1,'Empenho é o primeiro estágio da execução da despesa.','Lei 4.320, art. 58.'],
+ ['r12','e9',0,'Restos a pagar processados são despesas empenhadas e ainda não liquidadas.','Essas são as não processadas. As processadas já foram liquidadas.'],
+ ['r13','e9',1,'O pagamento só pode ocorrer depois da regular liquidação.','Lei 4.320, art. 62.'],
+ ['r14','e9',0,'Despesa de valor que não se pode saber antes usa empenho global.','Usa empenho por estimativa. O global é para despesa contratual ou parcelada (art. 60).'],
+ ['r15','l8',1,'Na LAI, se a informação não está disponível na hora, o órgão tem até 20 dias para responder, prorrogáveis por mais 10.','Lei 12.527, art. 11.'],
+ ['r16','l8',0,'Informação ultrassecreta pode ficar em sigilo por até 15 anos.','Até 25 anos. Secreta: 15. Reservada: 5 (art. 24).'],
+ ['r17','l11',1,'Na Lei 9.784, o prazo do recurso administrativo, salvo regra específica, é de 10 dias.','Lei 9.784, art. 59.'],
+ ['r18','l11',0,'O recurso administrativo tramita por no máximo cinco instâncias.','No máximo três instâncias (art. 57).'],
+ ['r19','l11',1,'A Administração tem 5 anos para anular atos que favorecem o destinatário, salvo má-fé.','Lei 9.784, art. 54.'],
+ ['r20','l1',1,'O concurso público vale por até 2 anos, prorrogável uma vez por igual período.','CF, art. 37, III.'],
+ ['r21','l1',0,'Funções de confiança podem ser ocupadas por qualquer pessoa, mesmo sem vínculo com o serviço público.','São exclusivas de servidores efetivos (CF, art. 37, V).'],
+ ['r22','l1',1,'Legalidade, impessoalidade, moralidade, publicidade e eficiência são princípios expressos da Administração.','É o LIMPE do caput do art. 37 da CF.'],
+ ['r23','l6',1,'Os Institutos Federais têm natureza jurídica de autarquia.','Lei 11.892, art. 1º, parágrafo único.'],
+ ['r24','l4',1,'A pena que a Comissão de Ética pode aplicar ao servidor é a de censura.','Decreto 1.171, inciso XXII.'],
+ ['r25','l10',0,'A Lei 14.133/2021 manteve a modalidade convite.','Não manteve. As modalidades são pregão, concorrência, concurso, leilão e diálogo competitivo (art. 28).'],
+ ['r26','l12',1,'Depois da reforma de 2021, só há improbidade administrativa com dolo.','Lei 8.429, com a redação dada pela Lei 14.230/2021.'],
+ ['r27','l9',1,'A LGPD não se aplica a dados tratados para fins exclusivamente jornalísticos.','Lei 13.709, art. 4º, II, a.'],
+ ['r28','l2',1,'A educação é direito de todos e dever do Estado e da família.','CF, art. 205.'],
+ ['r29','e2',0,'O arquivo permanente guarda documentos de uso frequente pela administração.','Uso frequente é arquivo corrente. O permanente guarda os de valor histórico ou probatório.'],
+ ['r30','e3',1,'Planejar, organizar, dirigir e controlar são as funções do processo administrativo.','É o processo administrativo clássico.']
+].map(([id,top,c,t,ex])=>({id,top,c:!!c,t,ex}));
+
+const PRAZOS = [
+ ['p1','l3','Tomar posse, contado da publicação do ato de provimento','30 dias',['15 dias','45 dias','60 dias'],'Lei 8.112, art. 13, §1º'],
+ ['p2','l3','Entrar em exercício, contado da posse','15 dias',['30 dias','10 dias','5 dias'],'Lei 8.112, art. 15, §1º'],
+ ['p3','l3','Avaliação do estágio probatório: antecedência antes do fim do estágio','4 meses',['2 meses','6 meses','30 dias'],'Lei 8.112, art. 20, §1º'],
+ ['p4','l3','Duração máxima da pena de suspensão','90 dias',['30 dias','60 dias','120 dias'],'Lei 8.112, art. 130'],
+ ['p5','l3','Prazo do processo disciplinar (PAD), prorrogável por igual período','60 dias',['30 dias','90 dias','120 dias'],'Lei 8.112, art. 152'],
+ ['p6','l3','Prazo da sindicância, prorrogável por igual período','30 dias',['15 dias','60 dias','90 dias'],'Lei 8.112, art. 145, parágrafo único'],
+ ['p7','l3','Afastamento preventivo do servidor acusado, prorrogável por igual período','60 dias',['30 dias','90 dias','15 dias'],'Lei 8.112, art. 147'],
+ ['p8','l3','Prescrição da ação disciplinar quanto à demissão','5 anos',['2 anos','3 anos','8 anos'],'Lei 8.112, art. 142, I'],
+ ['p9','l3','Prescrição da ação disciplinar quanto à suspensão','2 anos',['180 dias','1 ano','5 anos'],'Lei 8.112, art. 142, II'],
+ ['p10','l3','Licença para tratar de interesses particulares, duração máxima','3 anos',['2 anos','4 anos','5 anos'],'Lei 8.112, art. 91'],
+ ['p11','l3','Licença para capacitação, a cada quinquênio','Até 3 meses',['Até 1 mês','Até 6 meses','Até 2 meses'],'Lei 8.112, art. 87'],
+ ['p12','l3','Ausência ao serviço por casamento','8 dias consecutivos',['3 dias','5 dias','10 dias'],'Lei 8.112, art. 97, III'],
+ ['p13','l3','Limite de acumulação de férias por necessidade do serviço','2 períodos',['3 períodos','1 período','4 períodos'],'Lei 8.112, art. 77'],
+ ['p14','l11','Prazo geral para atos do processo, sem regra específica','5 dias',['3 dias','10 dias','15 dias'],'Lei 9.784, art. 24'],
+ ['p15','l11','Decidir, depois de concluída a instrução','Até 30 dias',['Até 10 dias','Até 15 dias','Até 60 dias'],'Lei 9.784, art. 49'],
+ ['p16','l11','Interpor recurso administrativo','10 dias',['5 dias','15 dias','30 dias'],'Lei 9.784, art. 59'],
+ ['p17','l11','Antecedência mínima da intimação para comparecimento','3 dias úteis',['5 dias úteis','24 horas','10 dias'],'Lei 9.784, art. 26, §2º'],
+ ['p18','l11','Decadência do direito de anular atos favoráveis, sem má-fé','5 anos',['2 anos','10 anos','3 anos'],'Lei 9.784, art. 54'],
+ ['p19','l8','Responder pedido de informação que não está disponível na hora','Até 20 dias',['Até 10 dias','Até 15 dias','Até 30 dias'],'Lei 12.527, art. 11, §1º'],
+ ['p20','l8','Prorrogação do prazo de resposta, com justificativa','Mais 10 dias',['Mais 5 dias','Mais 15 dias','Mais 20 dias'],'Lei 12.527, art. 11, §2º'],
+ ['p21','l8','Recorrer da negativa de acesso à informação','10 dias',['5 dias','15 dias','30 dias'],'Lei 12.527, art. 15'],
+ ['p22','l8','Sigilo máximo da informação ultrassecreta','25 anos',['15 anos','50 anos','10 anos'],'Lei 12.527, art. 24, §1º'],
+ ['p23','l8','Sigilo máximo da informação reservada','5 anos',['3 anos','10 anos','15 anos'],'Lei 12.527, art. 24, §1º'],
+ ['p24','l1','Validade do concurso público','Até 2 anos',['Até 1 ano','Até 4 anos','Até 3 anos'],'CF, art. 37, III'],
+ ['p25','l12','Prescrição da ação de improbidade','8 anos',['5 anos','10 anos','4 anos'],'Lei 8.429, art. 23']
+].map(([id,top,r,v,d,lei])=>({id,top,r,v,d,lei}));
+
+const PARES = [
+ {id:'leis',t:'Lei e assunto',top:'leg',p:[['Lei 8.112/1990','Regime jurídico dos servidores federais'],['Lei 9.784/1999','Processo administrativo federal'],['Lei 12.527/2011','Acesso à informação'],['Lei 13.709/2018','Proteção de dados pessoais'],['Lei 14.133/2021','Licitações e contratos'],['Lei 8.429/1992','Improbidade administrativa'],['Lei 11.892/2008','Criação dos Institutos Federais'],['Lei 11.091/2005','Carreira dos técnico-administrativos'],['Lei 9.394/1996','Diretrizes e bases da educação'],['Decreto 1.171/1994','Código de ética do servidor']]},
+ {id:'prov',t:'Formas de provimento',top:'l3',p:[['Readaptação','Cargo compatível com limitação física ou mental'],['Reversão','Retorno à atividade do aposentado'],['Aproveitamento','Retorno do servidor em disponibilidade'],['Reintegração','Volta do estável quando a demissão é invalidada'],['Recondução','Retorno do estável ao cargo anterior'],['Nomeação','Única forma de provimento originário']]},
+ {id:'desp',t:'Fases da despesa',top:'e9',p:[['Empenho','Reserva a dotação e cria a obrigação'],['Liquidação','Verifica o direito do credor'],['Pagamento','Entrega do dinheiro após a ordem'],['RP processados','Empenhados e liquidados, não pagos'],['RP não processados','Empenhados e não liquidados']]},
+ {id:'arq',t:'Arquivologia',top:'e2',p:[['Arquivo corrente','Documentos em uso frequente'],['Arquivo intermediário','Uso esporádico, aguardando destinação'],['Arquivo permanente','Valor histórico ou probatório'],['Tabela de temporalidade','Prazos de guarda e destinação'],['Protocolo','Recebe, registra e controla a tramitação']]},
+ {id:'adm',t:'Processo administrativo',top:'e3',p:[['Planejar','Definir objetivos e os meios para chegar a eles'],['Organizar','Dividir o trabalho e alocar recursos'],['Dirigir','Liderar, comunicar e motivar as pessoas'],['Controlar','Comparar o resultado com o planejado']]}
+];
+
+const ABCDE=(a)=>a.map((t,i)=>['ABCDE'[i],t]);
+const REAIS = [
+ {id:'p015-1',top:'e9',tema:'Restos a pagar não processados',src:'Instituto AOCP · IFCE · Tecnólogo em Gestão Financeira · 2026 · q. 36',conf:1,
+  en:['Um instituto federal celebrou um contrato com uma empresa especializada para a execução de serviços de manutenção e conservação predial, pelo montante de R$ 75.000. A ordem de início foi expedida em 03/11/2025, sendo que os serviços foram integralmente executados em 29/12/2025, data esta na qual foi emitida a nota fiscal. O atestado de execução contratual ocorreu apenas em 12/01/2026 e o pagamento foi realizado em 25/01/2026. Considerando as normas da Contabilidade Aplicada ao Setor Público, assinale a alternativa correta acerca da classificação da despesa em 31/12/2025.'],
+  al:ABCDE(['Restos a Pagar Processados.','Restos a Pagar Não Processados.','Despesa Liquidada a Pagar.','Restos a Pagar Processados em Liquidação.','Despesa Extraorçamentária Inscrita.']),g:'B',
+  ex:'Empenhada e não liquidada até 31/12 (o atesto só veio em 2026) = restos a pagar não processados (art. 36 c/c art. 63 da Lei 4.320/64).'},
+ {id:'p015-2',top:'e9',tema:'Restos a pagar: a liquidar x em liquidação',src:'Instituto AOCP · IFPB · Técnico em Contabilidade · 2025 · q. 39',conf:1,
+  en:['Considere que um Instituto Federal de Educação contratou uma empresa para a prestação de serviços de manutenção e conservação predial na sede administrativa da Reitoria pelo valor de R$ 80.000. A ordem de início dos serviços foi emitida em 01/11/2024, e a execução foi concluída em 30/12/2024, data em que também foi emitida a nota fiscal pelo mesmo valor. Esse Instituto, entretanto, atestou a efetiva execução dos serviços apenas em 10/01/2025, realizando o pagamento em 20/01/2025. Em 31/12/2024, essa despesa foi inscrita como restos a pagar'],
+  al:ABCDE(['não processados a liquidar.','processados a liquidar.','empenhados a liquidar.','processados em liquidação.','não processados em liquidação.']),g:'E',
+  ex:'Não liquidada em 31/12 → RP não processado (art. 36). Como o serviço já tinha sido entregue, fica "em liquidação" (MCASP).'},
+ {id:'p015-3',top:'e9',tema:'Regras da Lei 4.320 (arts. 36, 38 e 103)',src:'Instituto AOCP · IFPB · Técnico em Contabilidade · 2025 · q. 40',conf:1,
+  en:['Com base na Lei Federal n° 4.320/1964, que dispõe sobre as normas gerais de direito financeiro, analise as assertivas e assinale a alternativa que aponta a(s) correta(s).','I. Reverte à dotação a importância de despesa anulada no exercício; quando a anulação ocorrer após o encerramento deste, considerar-se-á receita do ano em que se efetivar.','II. Os restos a pagar do exercício serão computados na receita orçamentária para compensar sua inclusão na despesa orçamentária.','III. Os empenhos que correm à conta de créditos com vigência plurianual, que não tenham sido liquidados, só serão computados como restos a pagar no primeiro ano de vigência do crédito.'],
+  al:ABCDE(['I, II e III.','Apenas I e II.','Apenas I e III.','Apenas II e III.','Apenas I.']),g:'E',
+  ex:'I = art. 38. II erra: art. 103, parágrafo único fala em receita EXTRAorçamentária. III erra: art. 36, parágrafo único fala no ÚLTIMO ano de vigência.'},
+ {id:'p015-4',top:'e9',tema:'Cálculo de restos a pagar',src:'Instituto AOCP · UFABC · Técnico em Contabilidade · 2025 · q. 32',conf:1,
+  en:['Considere que os seguintes fatos foram registrados na contabilidade da UFABC:','• em 30/11/2024, ocorreu o recebimento de receitas patrimoniais no valor de R$ 12.000;','• em 05/12/2024, ocorreu o Empenho da despesa no valor de R$ 65.000 para a aquisição de materiais de escritório;','• em 12/12/2024, ocorreu a entrega de parte dos materiais de escritório no valor de R$ 57.000;','• em 13/12/2024, ocorreu a verificação do direito adquirido pelo ente público referente aos produtos recebidos em 12/12/2024;','• em 16/12/2024, ocorreu o pagamento parcial no valor de R$ 50.000.','Considere também que todas as transações foram realizadas com o mesmo fornecedor e com os mesmos produtos e que não ocorreram outras transações no exercício. Com base nessas informações, o técnico em contabilidade deve registrar na contabilidade do órgão'],
+  al:ABCDE(['o valor dos restos a pagar não processados no valor de R$ 7.000.','o valor dos restos a pagar não processados no valor de R$ 8.000.','o valor dos restos a pagar não processados no valor de R$ 15.000.','o valor dos restos a pagar processados no valor de R$ 15.000.','o valor dos restos a pagar processados no valor de R$ 3.000.']),g:'B',
+  ex:'Empenhado 65.000 − liquidado 57.000 = 8.000 de RP não processados. Liquidado e não pago = 7.000 de processados.'},
+ {id:'p015-5',top:'e9',tema:'Empenho: conceito',src:'Cebraspe · Câmara dos Deputados · Técnico Legislativo · 2026 · q. 164',ce:1,
+  en:['A respeito da programação, da execução e do controle dos recursos orçamentários e financeiros, julgue o item, considerando as fases da despesa pública.','O empenho representa reserva formal de parte do orçamento destinada a assegurar um pagamento futuro, vinculando o Estado ao compromisso assumido antes mesmo da conclusão da obrigação financeira definitiva.'],g:'Certo',
+  ex:'Art. 58: o empenho cria para o Estado obrigação de pagamento pendente ou não de implemento de condição.'},
+ {id:'p015-6',top:'e9',tema:'Pagamento e programação financeira',src:'Cebraspe · Câmara dos Deputados · Técnico Legislativo · 2026 · q. 166',ce:1,
+  en:['A respeito da programação, da execução e do controle dos recursos orçamentários e financeiros, julgue o item, considerando as fases da despesa pública.','Ainda que regularmente empenhada e liquidada a despesa, seu pagamento poderá ser postergado por insuficiência de disponibilidade financeira decorrente da programação financeira e do cronograma de desembolso.'],g:'Certo',
+  ex:'Arts. 62 e 64: a liquidação autoriza a ordem de pagamento, que segue a programação financeira e o cronograma de desembolso (arts. 47 a 50).'},
+ {id:'p015-7',top:'e9',tema:'Empenho: conceito',src:'Cebraspe · STM · Analista Judiciário – Administração · 2025 · q. 115',ce:1,
+  en:['Acerca da receita e da despesa públicas, julgue o item.','O primeiro estágio da fase de execução da despesa orçamentária é o empenho, que permite que uma reserva de dotação orçamentária seja efetuada para um fim específico, contemplado na fase de fixação da despesa.'],g:'Certo',
+  ex:'Arts. 58 a 60: o empenho, prévio e obrigatório, é o 1º estágio e reserva a dotação para o credor e o fim.'},
+ {id:'p015-8',top:'e9',tema:'Cálculo de restos a pagar',src:'Cebraspe · STM · Analista Judiciário – Administração · 2025 · q. 116',ce:1,
+  en:['Acerca da receita e da despesa públicas, julgue o item.','Uma entidade do setor público que tenha recebido receitas tributárias no valor de R$ 1.500 e efetuado um empenho de despesas no valor de R$ 1.000, de modo que R$ 800 já passaram pela fase de liquidação, não tendo sido ainda efetuado qualquer pagamento, estará sujeita a inscrever em restos a pagar processados o montante de R$ 1.000.'],g:'Errado',
+  ex:'Art. 36: processados = 800 (os liquidados). Os 200 não liquidados são não processados.'},
+ {id:'p015-9',top:'e9',tema:'Liquidação',src:'Cebraspe · MPCE · Analista Ministerial – Administração · 2025 · q. 93',ce:1,
+  en:['Julgue o item, referente às receitas e despesas públicas.','O pagamento da despesa pública só pode ser realizado após a fase de liquidação, que consiste na verificação do direito adquirido pelo credor, com base nos títulos e documentos comprobatórios do fornecimento do bem ou serviço ao órgão público.'],g:'Certo',
+  ex:'Arts. 62 e 63: pagamento só após a regular liquidação, que verifica o direito do credor com base nos títulos e documentos.'},
+ {id:'p015-10',top:'e9',tema:'Tipos de empenho',src:'Cebraspe · MPCE · Analista Ministerial – Administração · 2025 · q. 94',ce:1,
+  en:['Julgue o item, referente às receitas e despesas públicas.','O empenho por estimativa é utilizado para despesas contratuais e outras sujeitas a parcelamento, permitindo o compromisso de toda a despesa de uma só vez, mesmo que o pagamento seja efetuado em parcelas ao longo do exercício financeiro.'],g:'Errado',
+  ex:'Art. 60, §3º: despesa contratual ou parcelada usa empenho GLOBAL. O estimativo (§2º) é para valor que não se sabe antes.'},
+ {id:'p026-1',top:'l3',tema:'Estágio probatório',src:'Instituto AOCP · IFPB · Técnico em Assuntos Educacionais · 2025 · q. 23',conf:1,
+  en:['Após ser aprovada em concurso público para o cargo de professora do magistério federal, Maria foi nomeada e tomou posse em 27 de outubro de 2023. Ainda não possuía estabilidade funcional, garantia adquirida após o cumprimento e a aprovação no estágio probatório. Com base na Lei Federal nº 8.112/1990, acerca do estágio probatório, analise as assertivas e assinale a alternativa que aponta as corretas.','I. Maria, durante o estágio probatório, poderá exercer quaisquer cargos de provimento em comissão ou funções de direção, chefia ou assessoramento no órgão ou entidade de lotação.','II. Quatro meses antes do término do estágio probatório, o desempenho funcional de Maria deverá ser submetido à avaliação, cuja homologação caberá à autoridade competente.','III. Durante o estágio probatório, será avaliado se Maria tem aptidão e capacidade para o desempenho do cargo, observados os seguintes fatores: assiduidade, disciplina, capacidade de iniciativa, produtividade, responsabilidade.','IV. O estágio probatório de Maria não ficará suspenso durante as licenças e os afastamentos por motivo de doença do cônjuge ou companheiro, dos pais, dos filhos, do padrasto ou madrasta e enteado, ou dependente.'],
+  al:ABCDE(['Apenas I e II.','Apenas II, III e IV.','Apenas I, II e III.','Apenas III e IV.','I, II, III e IV.']),g:'C',
+  ex:'Art. 20, caput, §1º e §3º confirmam I, II e III. IV é falsa: o §5º manda suspender o estágio na licença por doença em pessoa da família.'},
+ {id:'p026-2',top:'l3',tema:'Requisitos de investidura (art. 5º)',src:'Instituto Verbena (UFG) · UFSCar · Assistente em Administração · 2026 · q. 25',
+  en:['De acordo com as regras gerais de provimento de cargo público, definidas pela Lei nº 8.112/1990, as universidades e instituições de pesquisa científica e tecnológica federais poderão prover seus cargos com'],
+  al:ABCDE(['professores, técnicos e cientistas estrangeiros ou brasileiros.','professores estrangeiros e técnicos limitados aos brasileiros.','cientistas brasileiros natos e professores e técnicos estrangeiros.','professores, técnicos e cientistas brasileiros naturalizados.']),g:'A',
+  ex:'Art. 5º, §3º: universidades e instituições de pesquisa federais podem prover cargos com professores, técnicos e cientistas estrangeiros.'},
+ {id:'p026-3',top:'l3',tema:'Prazos de posse e exercício',src:'Instituto Verbena (UFG) · UFSCar · Assistente em Administração · 2026 · q. 35',
+  en:['Com o ato de provimento devidamente publicado no Diário Oficial, o servidor nomeado para um cargo de provimento efetivo em uma autarquia federal deve'],
+  al:ABCDE(['iniciar as atividades no prazo de quinze dias contados da nomeação e aguardar o prazo de trinta dias para assinatura do termo de posse.','tomar posse no prazo de trinta dias contados da publicação do ato e entrar em exercício em até quinze dias após a posse.','entrar em exercício imediatamente após a publicação do ato, formalizando a posse no decorrer do estágio probatório.','cumprir a posse e o exercício em um prazo único de quarenta e cinco dias a contar da homologação do concurso público.']),g:'B',
+  ex:'Art. 13, §1º: posse em até 30 dias da publicação. Art. 15, §1º: exercício em até 15 dias da posse.'},
+ {id:'p026-4',top:'l3',tema:'Investidura e posse',src:'COMPEC/UFAM · UFAM · Assistente em Administração · 2026 · q. 11',
+  en:['Com base na Lei nº 8.112/1990, a investidura em cargo público ocorrerá com a:'],
+  al:ABCDE(['entrada em exercício.','homologação do concurso público.','nomeação.','posse.','publicação do ato de provimento.']),g:'D',
+  ex:'Art. 7º: a investidura em cargo público ocorre com a posse.'},
+ {id:'p026-5',top:'l3',tema:'Prazos de posse e exercício',src:'COMPEC/UFAM · UFAM · Assistente em Administração · 2026 · q. 14',
+  en:['A Lei nº 8.112/1990 estabelece que o prazo para o servidor empossado em cargo público entrar em exercício é de:'],
+  al:ABCDE(['7 (sete) dias.','10 (dez) dias.','15 (quinze) dias.','30 (trinta) dias.','45 (quarenta e cinco) dias.']),g:'C',
+  ex:'Art. 15, §1º: 15 dias contados da data da posse.'},
+ {id:'p026-6',top:'l3',tema:'Exercício e exoneração',src:'Instituto Selecon · UFRJ · Assistente em Administração · 2026 · q. 2',
+  en:['Um indivíduo tomou posse no cargo técnico do serviço público federal após aprovação em concurso público, no final de dezembro de 2025. Contudo, diante das festas e dos recessos, após 20 (vinte) dias, buscou o local de trabalho. Nesse caso:'],
+  al:ABCDE(['entrará em efetivo exercício somente quando se apresentar e somente após isso será considerado servidor público efetivo, inclusive para fins de cálculo de remuneração','sofrerá desconto em seus vencimentos e responderá PAD (Processo Administrativo Disciplinar) por não se apresentar imediatamente','sofrerá exoneração do cargo de ofício por não ter entrado em exercício no prazo máximo permitido','por estar dentro do prazo previsto em lei, entrará em efetivo exercício com percepção de vencimentos retroativos à posse','o período de festas suspende os prazos para efetivo serviço, inexistindo qualquer irregularidade']),g:'C',
+  ex:'Art. 15, §§1º e 2º: o empossado tem 15 dias para entrar em exercício. Se não entrar, é exonerado.'},
+ {id:'p026-7',top:'l3',tema:'Formas de provimento',src:'FUNDATEC · IFC · Professor EBTT · 2026 · q. 18',
+  en:['Considerando as disposições da Lei Federal nº 8.112/1990, assinale a alternativa INCORRETA.'],
+  al:ABCDE(['A investidura em cargo público se dá com a posse.','Readaptação e reversão estão entre as formas de provimento de cargo público.','O servidor inabilitado em estágio probatório poderá retornar a cargo público no qual era estável e que ocupava antes do que gerou a inabilitação.','A demissão implicará, em regra, na vacância do cargo público.','Caso a indenização seja paga de forma ininterrupta por 10 anos, ocorrerá sua incorporação aos vencimentos do servidor que a recebe.']),g:'E',
+  ex:'Art. 49, §1º: indenizações nunca se incorporam ao vencimento. A, B, C e D estão certas (arts. 7º, 8º, 20 §2º e 33).'},
+ {id:'p026-8',top:'l3',tema:'Estágio probatório',src:'COPERVE/UFSC · UFSC · Contador · 2026 · q. 21',conf:1,
+  en:['Assinale a alternativa correta em relação ao Estágio Probatório dos servidores públicos da União, das autarquias e das fundações federais.'],
+  al:ABCDE(['Servidor não estável, ou seja, que ainda esteja no período de estágio probatório, poderá ser membro de Comissão de Processo Administrativo Disciplinar, desde que haja autorização pela autoridade disciplinar do órgão.','O servidor não aprovado no estágio probatório será demitido sem direito ao contraditório e à ampla defesa.','Ao servidor em estágio probatório poderá ser concedida licença para tratar de assuntos particulares, sem remuneração.','No estágio probatório, serão avaliados, por comissão constituída para este fim, os seguintes aspectos e competências do servidor: assiduidade; disciplina; capacidade de iniciativa; produtividade; e responsabilidade.','A Emenda Constitucional nº 19/1998 confirmou o que estava contido na Lei nº 8.112/1990, em que consta o prazo de dois anos para o estágio probatório.']),g:'D',
+  ex:'Art. 20, caput e §1º: fatores avaliados por comissão. O inabilitado é exonerado, não demitido (art. 20, §2º).'},
+ {id:'p026-9',top:'l3',tema:'Formas de provimento',src:'FUNTEF-PR · UTFPR · Assistente em Administração · 2025 · q. 17',
+  en:['Segundo as formas de provimento de cargo público constantes da Lei 8.112/90, o retorno à atividade de servidor aposentado trata-se da forma chamada de:'],
+  al:ABCDE(['Readaptação','Promoção','Exoneração','Reversão','Transferência']),g:'D',
+  ex:'Art. 8º, VI e art. 25: reversão é o retorno à atividade do servidor aposentado.'},
+ {id:'p026-10',top:'l3',tema:'Formas de provimento',src:'Fundação FAPEC · UFGD · Assistente em Administração · 2025 · q. 12',
+  en:['De acordo com a Lei n.º 8.112, de 1990, a reversão é:'],
+  al:ABCDE(['uma penalidade administrativa.','uma espécie de licença remunerada.','um tipo de vacância de cargo público.','uma forma de provimento de cargo público.','um requisito para acumulação de cargo público.']),g:'D',
+  ex:'Art. 8º, VI: a reversão está entre as formas de provimento.'}
+];
+
+const LS='ifg-tae-app-v2';
+const VAZIO=()=>({trilha:{},resp:{},ger:{},dias:{},miss:{},papo:[],voz:false});
+let S=VAZIO();
+try{const c=JSON.parse(localStorage.getItem(LS)||localStorage.getItem('ifg-tae-app-v1')||'null');if(c&&typeof c==='object')S={...VAZIO(),...c}}catch(e){}
+const ui={tab:'inicio',jogo:null,filtro:'',fila:[],pos:0,vista:{},gerando:false,busy:false,rec:null,rasc:'',papoTop:''};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ddmm=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+function hoje(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function segunda(d){const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function diasProva(){return Math.max(0,Math.round((PROVA-hoje())/864e5))}
+function todasQs(){const g=[];for(const k in S.ger){(S.ger[k].qs||[]).forEach((q,i)=>g.push({...q,id:k+'-'+i,ia:1}))}return REAIS.concat(g)}
+function statsTop(id){let n=0,a=0;const qs=todasQs().filter(q=>q.top===id);qs.forEach(q=>{const r=S.resp[q.id];if(r){n++;if(r.ok)a++}});return {total:qs.length,n,a}}
+function xpTotal(){let x=0;for(const k in S.dias)x+=S.dias[k].xp||0;return x}
+const XPN=150;
+
+function toast(t){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');Object.assign(el.style,{position:'fixed',left:'50%',bottom:'100px',transform:'translateX(-50%)',background:'var(--ink)',color:'var(--card)',padding:'10px 16px',borderRadius:'999px',fontSize:'14px',zIndex:20,maxWidth:'90vw',textAlign:'center',boxShadow:'var(--sh)'});document.body.appendChild(el)}
+ el.textContent=t;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>{el.hidden=true},4200)}
+
+function cache(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+const salvar={trilha:cache,resp:cache,dias:cache,miss:cache,papo:cache};
+function mergeTs(l,r){const o={...l};for(const k in r){if(!o[k]||(r[k].ts||0)>(o[k].ts||0))o[k]=r[k]}return o}
+function mergeDias(l,r){const o={...l};for(const k in r){const a=o[k],b=r[k];if(!a||(b.n||0)>(a.n||0)||((b.n||0)===(a.n||0)&&(b.ts||0)>(a.ts||0)))o[k]=b}return o}
+
+function registrar(ok,xp,missId){
+ const k=dkey(new Date());const d=S.dias[k]?{...S.dias[k]}:{n:0,a:0,xp:0};
+ d.n++;if(ok)d.a++;d.xp=(d.xp||0)+xp;d.ts=Date.now();S.dias[k]=d;salvar.dias();
+ if(missId){if(!ok){S.miss[missId]={ok:false,ts:Date.now()};salvar.miss()}else if(S.miss[missId]&&!S.miss[missId].ok){S.miss[missId]={ok:true,ts:Date.now()};salvar.miss()}}
+ xpHead();
+}
+function xpHead(){const x=xpTotal();document.getElementById('xp').innerHTML=`<i>${Math.floor(x/XPN)+1}</i>nível · ${x} XP`}
+
+function fracos(){
+ const out=[];
+ TOP.forEach(t=>{const s=statsTop(t.id);if(s.n>=2&&s.a/s.n<.6)out.push(t.t+' ('+s.a+' de '+s.n+' certas)')});
+ const m=Object.entries(S.miss).filter(([k,v])=>!v.ok).sort((a,b)=>b[1].ts-a[1].ts).slice(0,5).map(([k])=>{
+  const r=RELAMPAGO.find(x=>x.id===k);if(r)return '"'+r.t+'" é '+(r.c?'CERTO':'ERRADO');
+  const p=PRAZOS.find(x=>x.id===k);if(p)return p.r+': '+p.v;return null}).filter(Boolean);
+ return {topicos:out,itens:m};
+}
+
+const I={
+ inicio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+ trilha:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/></svg>',
+ jogos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></svg>',
+ papo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+ mais:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>',
+ quest:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
+ rel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+ prazo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',
+ pares:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8.5 6.8 15.5 17M8.5 17.2 15.5 7"/></svg>'
+};
+const NOMES={inicio:'Início',trilha:'Trilha',jogos:'Jogos',papo:'Papo',mais:'Mais'};
+function nav(){document.getElementById('nav').innerHTML=Object.keys(NOMES).map(k=>`<button data-a="tab" data-v="${k}" ${ui.tab===k?'aria-current="page"':''}>${I[k]}${NOMES[k]}</button>`).join('')}
+
+let PRN=0;
+const ANDARES=[['w1','tímido'],['w2','saltitante'],['w3','confiante'],['w4','dançarino']];
+function nivel(){return Math.floor(xpTotal()/XPN)+1}
+function prisma(humor,tam,disco){
+ const n=++PRN,g='prg'+n,b='prb'+n,h='prh'+n;
+ const rosto={
+  hop:'<path d="M47 61 q5 -6 10 0 M63 61 q5 -6 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M54 70 q6 8 12 0 z" fill="#fff"/>',
+  party:'<path d="M47 61 q5 -6 10 0 M63 61 q5 -6 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M53 69 q7 10 14 0 z" fill="#fff"/>',
+  sad:'<g class="ol"><ellipse cx="52" cy="62" rx="5" ry="3.4" fill="#fff"/><ellipse cx="68" cy="62" rx="5" ry="3.4" fill="#fff"/><circle cx="52" cy="63.2" r="2.2" fill="#0B0D14"/><circle cx="68" cy="63.2" r="2.2" fill="#0B0D14"/></g><path d="M55 76 q5 -4 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  think:'<g class="ol"><ellipse cx="52" cy="60" rx="5" ry="6" fill="#fff"/><ellipse cx="68" cy="60" rx="5" ry="6" fill="#fff"/><circle cx="54" cy="57.5" r="2.5" fill="#0B0D14"/><circle cx="70" cy="57.5" r="2.5" fill="#0B0D14"/></g><path d="M57 73 h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+ }[humor]||'<g class="ol"><ellipse cx="52" cy="60" rx="5" ry="6" fill="#fff"/><ellipse cx="68" cy="60" rx="5" ry="6" fill="#fff"/><circle cx="53.4" cy="61" r="2.5" fill="#0B0D14"/><circle cx="69.4" cy="61" r="2.5" fill="#0B0D14"/></g><path d="M55 71 q5 4.5 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>';
+ const svg=`<svg class="pr ${humor}" viewBox="0 0 120 140" width="${tam}" height="${Math.round(tam*140/120)}" aria-hidden="true">
+ <defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="90" y2="0"><stop offset="0" stop-color="#FF3B4E"/><stop offset=".18" stop-color="#FF9A2E"/><stop offset=".36" stop-color="#FFE14A"/><stop offset=".54" stop-color="#3FE08A"/><stop offset=".72" stop-color="#3AA8FF"/><stop offset=".88" stop-color="#8B5CFF"/><stop offset="1" stop-color="#FF5CC8"/></linearGradient>
+ <filter id="${b}" x="-60%" y="-30%" width="220%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="${h}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="11"/></filter></defs>
+ <ellipse class="ch" cx="60" cy="130" rx="30" ry="4.5" fill="url(#${g})" filter="url(#${b})" opacity=".85"/>
+ <g class="c"><ellipse cx="60" cy="68" rx="34" ry="46" fill="url(#${g})" filter="url(#${h})" opacity=".45"/>
+ <rect class="pe pe1" x="45" y="96" width="10" height="28" rx="5" fill="url(#${g})" filter="url(#${b})"/>
+ <rect class="pe pe2" x="65" y="96" width="10" height="28" rx="5" fill="url(#${g})" filter="url(#${b})"/>
+ <rect x="36" y="26" width="48" height="80" rx="24" fill="url(#${g})" filter="url(#${b})"/>${rosto}</g></svg>`;
+ return disco?`<div class="disco" style="--d:${disco}px">${svg}</div>`:svg;
+}
+function mini(ok){return prisma(ok?'hop':'sad',54,62)}
+function fala(){
+ const tot=Object.values(S.dias).reduce((s,d)=>s+(d.n||0),0),d=diasProva();
+ const err=Object.values(S.miss).filter(m=>!m.ok).length+Object.values(S.resp).filter(r=>!r.ok).length;
+ const hojeN=S.dias[dkey(new Date())]?.n||0;
+ if(!tot)return 'Oi! Eu sou o Prisma. A cada nível que você sobe, eu aprendo um jeito novo de andar. Bora começar?';
+ if(err>=3&&!hojeN)return 'Tem '+err+' erros esperando revanche. Que tal um Relâmpago?';
+ if(!hojeN)return 'Faltam '+d+' dias. Uma rodada rápida hoje já conta.';
+ return 'Hoje já rendeu: '+hojeN+' respostas. Faltam '+d+' dias. Mais uma de Prazo certo?';
+}
+function palco(){
+ const lv=nivel(),i=Math.min(lv-1,3),[cls,nome]=ANDARES[i],prox=ANDARES[i+1];
+ return `<section class="palco"><button class="pbtn" data-a="prisma" aria-label="Prisma, o mascote. Toque para ele pular"><span class="anda">${prisma(cls,92)}</span></button>
+ <div class="fala"><b>Prisma</b><p>${esc(fala())}</p><span>Andar ${nome} · nível ${lv}${prox?' · no nível '+(lv+1)+' ele fica '+prox[1]:''}</span></div></section>`;
+}
+function pular(b){
+ const svg=b.querySelector('svg.pr'),anda=b.querySelector('.anda');if(!svg||svg.classList.contains('hop'))return;
+ const old=svg.getAttribute('class');svg.setAttribute('class','pr hop');if(anda)anda.style.animationPlayState='paused';
+ setTimeout(()=>{svg.setAttribute('class',old);if(anda)anda.style.animationPlayState=''},2200);
+}
+
+function anel(){
+ const d=diasProva(),f=TOP.filter(t=>S.trilha[t.id]?.s).length/TOP.length;
+ const C=2*Math.PI*92;
+ return `<svg viewBox="0 0 240 240" role="img" aria-label="${d} dias até a prova; trilha ${Math.round(f*100)}% estudada">
+ <circle cx="120" cy="120" r="113" fill="none" stroke="var(--mut)" stroke-opacity=".45" stroke-width="2" stroke-dasharray="1 7"/>
+ <circle cx="120" cy="120" r="92" fill="none" stroke="var(--card2)" stroke-width="14"/>
+ <circle cx="120" cy="120" r="92" fill="none" stroke="var(--menta)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${(C*f).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 120 120)" ${f?'':'stroke-opacity="0"'}/>
+ <circle cx="120" cy="120" r="74" fill="var(--card)" stroke="var(--line)"/>
+ <text x="120" y="128" text-anchor="middle" class="dn">${d}</text>
+ <text x="120" y="154" text-anchor="middle" class="dl">dias até a prova</text></svg>`;
+}
+function semanas(){
+ const s0=segunda(hoje()),out=[];
+ for(let i=5;i>=0;i--){const a=new Date(s0);a.setDate(a.getDate()-7*i);const b=new Date(a);b.setDate(b.getDate()+7);
+  let n=0,c=0;for(const k in S.dias){const [y,m,dd]=k.split('-').map(Number);const dt=new Date(y,m-1,dd);if(dt>=a&&dt<b){n+=S.dias[k].n||0;c+=S.dias[k].a||0}}
+  out.push({ini:a,n,pct:n?Math.round(c*100/n):null})}
+ return out;
+}
+function grafico(){
+ const w=semanas(),com=w.filter(x=>x.pct!=null);
+ if(com.length<2)return `<p class="aviso" style="margin:10px 0 0">A curva aparece quando você jogar em duas semanas diferentes. ${com.length?'Esta semana: '+com[0].pct+'% de acertos em '+com[0].n+' respostas.':''}</p>`;
+ const X=i=>20+i*56,Y=p=>112-p*0.92;
+ const pts=w.map((x,i)=>x.pct==null?null:[X(i),Y(x.pct),x]).filter(Boolean);
+ const linha=pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1].toFixed(1)).join(' ');
+ const area=linha+` L${pts[pts.length-1][0]} 120 L${pts[0][0]} 120 Z`;
+ const ult=pts[pts.length-1];
+ return `<svg viewBox="0 0 320 140" role="img" aria-label="Acertos por semana: ${w.map(x=>ddmm(x.ini)+' '+(x.pct==null?'sem dados':x.pct+'%')).join(', ')}">
+ <defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DDC97" stop-opacity=".45"/><stop offset="1" stop-color="#3DDC97" stop-opacity="0"/></linearGradient></defs>
+ ${[20,66,112].map(y=>`<line x1="10" x2="310" y1="${y}" y2="${y}" stroke="var(--line)"/>`).join('')}
+ <path d="${area}" fill="url(#gm)"/><path d="${linha}" fill="none" stroke="var(--mentad)" stroke-width="2"/>
+ ${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1].toFixed(1)}" r="4.5" fill="var(--card)" stroke="var(--ink)" stroke-width="1.6"><title>${ddmm(p[2].ini)}: ${p[2].pct}% (${p[2].n})</title></circle>`).join('')}
+ <circle cx="${ult[0]}" cy="${ult[1].toFixed(1)}" r="11" fill="#3DDC97" fill-opacity=".3"/>
+ ${w.map((x,i)=>`<text x="${X(i)}" y="136" text-anchor="middle" font-size="10" fill="var(--mut)">${ddmm(x.ini)}</text>`).join('')}
+ <text x="${ult[0]}" y="${(ult[1]-16).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">${ult[2].pct}%</text></svg>`;
+}
+function inicio(){
+ const x=xpTotal(),tot=Object.values(S.dias).reduce((s,d)=>({n:s.n+(d.n||0),a:s.a+(d.a||0)}),{n:0,a:0});
+ const s0=segunda(hoje());const sem=[...Array(7)].map((_,i)=>{const d=new Date(s0);d.setDate(d.getDate()+i);return (S.dias[dkey(d)]?.n||0)>0});
+ const feitos=TOP.filter(t=>S.trilha[t.id]?.s).length,prox=TOP.find(t=>!S.trilha[t.id]?.s);
+ const falta=TOP.length-feitos,sems=Math.max(1,Math.ceil(diasProva()/7)),ritmo=falta?Math.ceil(falta/sems):0;
+ return `${palco()}<section class="card"><div class="anel">${anel()}</div>
+ <p class="lbl" style="text-align:center;margin:4px 0 0">domingo, 14/02/2027 · trilha ${feitos} de ${TOP.length}${falta?` · ${ritmo} tópico${ritmo>1?'s':''} por semana`:''}</p>
+ <div class="tri" style="margin-top:18px"><div><div class="v">${x}<sup>XP</sup></div><div class="lbl">nível ${Math.floor(x/XPN)+1}</div></div>
+ <div><div class="v">${tot.n?Math.round(tot.a*100/tot.n):'–'}<sup>%</sup></div><div class="lbl">de acertos</div></div>
+ <div><div class="v">${sem.filter(Boolean).length}<sup>/7</sup></div><div class="dots" aria-label="Dias de estudo nesta semana">${sem.map(o=>`<b class="${o?'on':''}"></b>`).join('')}</div></div></div>
+ <div class="lvl" aria-hidden="true"><i style="width:${(x%XPN)*100/XPN}%"></i></div></section>
+ <section class="card chart"><div class="hrow"><h2>Acertos por semana</h2><span class="lbl">${tot.n} respostas</span></div>${grafico()}</section>
+ <section class="card">${prox?`<div class="lbl">Próximo tópico da trilha</div><h2 style="font-size:20px;margin-top:4px">${esc(prox.t)}</h2><p class="aviso" style="margin:4px 0 0">${esc(prox.d)}</p>`:'<h2 style="font-size:20px">Trilha completa</h2><p class="aviso">Agora é revisar e jogar.</p>'}
+ <div class="acts"><button class="btn" data-a="tab" data-v="jogos">Jogar agora</button><button class="btn br" data-a="gemini">Levar para o Gemini</button></div></section>
+ <section class="card flat"><div class="lbl" style="margin-bottom:4px">Como a prova pesa</div>
+ <div class="stat"><span><b>Específicos</b> · 20 questões, peso 3</span><span>60 pts · mín. 39</span></div>
+ <div class="stat"><span><b>Legislação</b> · 10 questões, peso 1</span><span>10 pts · mín. 5</span></div>
+ <p class="nota" style="margin-top:4px">Para passar: 60 dos 100 pontos e o mínimo de cada matéria.</p></section>`;
+}
+
+function trilha(){
+ const bloco=(a,titulo,sub)=>{
+  const ts=TOP.filter(t=>t.a===a);
+  return `<div class="sec"><h2>${titulo}</h2><span>${ts.filter(t=>S.trilha[t.id]?.s).length} de ${ts.length}</span></div><p class="sub">${sub}</p>`+
+  ts.map((t,i)=>{const s=S.trilha[t.id]?.s||0,x=statsTop(t.id);
+   return `<article class="card top ${a}"><div class="n">${i+1}</div><div><h3>${esc(t.t)}</h3><p>${esc(t.d)}</p>
+   ${t.link?`<p><a href="${esc(t.link)}" target="_blank" rel="noopener">${esc(t.linkLabel)}</a></p>`:''}
+   ${t.mapa?`<p><a href="${MAPAS}" target="_blank" rel="noopener">${esc(t.mapa)} nos Mapas da Shirley</a></p>`:''}</div>
+   <div class="meta"><button class="pill s${s}" data-a="status" data-v="${t.id}" aria-label="${esc(t.t)}: ${['a estudar','estudado','revisado'][s]}. Toque para mudar">${['○ A estudar','◐ Estudado','● Revisado'][s]}</button>
+   <span class="chip">${x.n?`${x.a}/${x.n} certas`:x.total?`${x.total} questões`:'sem questões ainda'}</span>
+   <button class="btn gh" data-a="estudar" data-v="${t.id}">Questões</button><button class="btn gh" data-a="papoTop" data-v="${t.id}">Papo</button></div></article>`}).join('');
+ };
+ return bloco('esp','Específicos','Assistente em Administração · 20 questões, peso 3. Toque no status para marcar.')+
+ bloco('leg','Legislação','10 questões, peso 1 · comum a todos os cargos.');
+}
+
+const JOGOS=[
+ {id:'quest',t:'Questões da banca',d:REAIS.length+' questões reais de prova.'},
+ {id:'rel',t:'Relâmpago',d:'Certo ou errado em 12 segundos.'},
+ {id:'prazo',t:'Prazo certo',d:'Qual é o prazo? Posse, PAD, LAI, recurso…'},
+ {id:'pares',t:'Ligue os pares',d:'Lei com assunto, conceito com definição.'}
+];
+function jogos(){
+ if(ui.jogo){const v={quest:questoes,rel:relampago,prazo:prazo,pares:pares}[ui.jogo.tipo];return `<button class="btn gh" data-a="sair" style="margin-top:8px">← Jogos</button>`+v()}
+ const pend=Object.values(S.miss).filter(m=>!m.ok).length+Object.values(S.resp).filter(r=>!r.ok).length;
+ return `<div class="sec"><h2>Jogos</h2><span>${xpTotal()} XP</span></div><p class="sub">Cada acerto vale XP. Os itens que você erra voltam primeiro nas próximas rodadas.</p>
+ <div class="games">${JOGOS.map(j=>`<button class="game" data-a="jogo" data-v="${j.id}"><span class="ic">${I[j.id]}</span><b>${j.t}</b><span>${j.d}</span></button>`).join('')}</div>
+ ${pend?`<section class="card flat"><div class="hrow"><div><b>${pend} ${pend===1?'erro':'erros'} para revisar</b><div class="aviso">Questões, relâmpagos e prazos que você errou.</div></div></div>
+ <div class="acts"><button class="btn br" data-a="estudar" data-v="erradas">Refazer questões</button><button class="btn gh" data-a="gemini">Treinar por voz no Gemini</button></div></section>`:''}`;
+}
+function fim(acertos,total,xp,extra){
+ return `<div class="card vazio">${prisma(acertos===total?'party':acertos>=total*0.7?'hop':'think',100,130)}<div class="v">${acertos} de ${total}</div><p>${acertos===total?'Rodada perfeita!':acertos>=total*0.7?'Mandou bem.':'Os erros voltam na próxima rodada. É assim que fixa.'}<br><b style="color:var(--mentad)">+${xp} XP</b></p>${extra||''}
+ <div class="acts" style="justify-content:center"><button class="btn" data-a="jogo" data-v="${ui.jogo.tipo}">Jogar de novo</button><button class="btn br" data-a="sair">Outros jogos</button></div></div>`;
+}
+function escolher(lista,n){
+ const errados=lista.filter(x=>S.miss[x.id]&&!S.miss[x.id].ok),novos=lista.filter(x=>!S.miss[x.id]),resto=lista.filter(x=>S.miss[x.id]&&S.miss[x.id].ok);
+ return mix(errados).concat(mix(novos),mix(resto)).slice(0,n).map(x=>x.id).sort(()=>Math.random()-.5);
+}
+function iniciar(tipo){
+ pararTimer();
+ if(tipo==='quest'){ui.jogo={tipo};montarFila();return}
+ if(tipo==='rel'){ui.jogo={tipo,itens:escolher(RELAMPAGO,10),pos:0,resp:{},ac:0,xp:0,t0:null};return}
+ if(tipo==='prazo'){const itens=escolher(PRAZOS,8);const ops={};itens.forEach(id=>{const p=PRAZOS.find(x=>x.id===id);ops[id]=mix([p.v,...p.d])});ui.jogo={tipo,itens,pos:0,resp:{},ac:0,xp:0,ops};return}
+ if(tipo==='pares'){const set=ui.jogo&&ui.jogo.tipo==='pares'&&ui.jogo.prox?ui.jogo.prox:PARES[Math.floor(Math.random()*PARES.length)].id;novoPares(set)}
+}
+function novoPares(setId){
+ const set=PARES.find(s=>s.id===setId);const p=mix(set.p).slice(0,5);
+ ui.jogo={tipo:'pares',set:setId,p,esq:mix(p.map((x,i)=>i)),dir:mix(p.map((x,i)=>i)),sel:null,feitos:{},erros:0,flash:null,fim:false};
+}
+
+const TEMPO=12000;
+function relampago(){
+ const j=ui.jogo;
+ if(j.pos>=j.itens.length)return fim(j.ac,j.itens.length,j.xp);
+ const it=RELAMPAGO.find(x=>x.id===j.itens[j.pos]),r=j.resp[it.id];
+ if(!r&&!j.t0)j.t0=Date.now();
+ const resto=r?0:Math.max(0,TEMPO-(Date.now()-j.t0));
+ return `<section class="card q"><div class="qhead"><span>${j.pos+1} de ${j.itens.length} · Relâmpago</span><span>${esc(TOPM[it.top].t)}</span></div>
+ <div class="timer" aria-hidden="true"><i id="tbar" style="width:${resto*100/TEMPO}%"></i></div>
+ <p class="big">${esc(it.t)}</p>
+ <div class="ce">${[['C','Certo',true],['E','Errado',false]].map(([k,t,v])=>{let c='';if(r){if(v===it.c)c='ok';else if(r.v===v)c='no'}return `<button class="alt ${c}" data-a="rel" data-v="${k}" ${r?'disabled':''}>${t}</button>`}).join('')}</div>
+ ${r?`<div class="fb ${r.ok?'':'erro'}">${mini(r.ok)}<b>${r.ok?'Acertou!':r.v===null?'Tempo esgotado.':'Errou.'}</b> A afirmação está <b>${it.c?'certa':'errada'}</b>. ${esc(it.ex)}</div>
+ <div class="acts"><button class="btn full" data-a="prox">${j.pos+1<j.itens.length?'Próxima':'Ver resultado'}</button></div>`:''}</section>`;
+}
+function respRel(v){
+ const j=ui.jogo;if(!j||j.tipo!=='rel')return;const id=j.itens[j.pos];if(j.resp[id])return;
+ const it=RELAMPAGO.find(x=>x.id===id),ok=v===it.c;
+ j.resp[id]={v,ok};if(ok){j.ac++;j.xp+=5}registrar(ok,ok?5:0,id);pararTimer();render();
+}
+function iniciarTimer(){
+ const j=ui.jogo;if(!j||j.tipo!=='rel'||ui.tab!=='jogos'||j.pos>=j.itens.length||j.resp[j.itens[j.pos]])return;
+ ui.tm=setInterval(()=>{const r=Math.max(0,TEMPO-(Date.now()-j.t0));const b=document.getElementById('tbar');if(b)b.style.width=(r*100/TEMPO)+'%';if(r<=0){pararTimer();respRel(null)}},100);
+}
+function pararTimer(){if(ui.tm){clearInterval(ui.tm);ui.tm=null}}
+
+function prazo(){
+ const j=ui.jogo;
+ if(j.pos>=j.itens.length)return fim(j.ac,j.itens.length,j.xp);
+ const it=PRAZOS.find(x=>x.id===j.itens[j.pos]),r=j.resp[it.id];
+ return `<section class="card q"><div class="qhead"><span>${j.pos+1} de ${j.itens.length} · Prazo certo</span><span>${esc(TOPM[it.top].t)}</span></div>
+ <p class="big">${esc(it.r)}</p><p class="aviso" style="margin:0">Toque no prazo certo.</p>
+ <div class="ce">${j.ops[it.id].map(o=>{let c='';if(r){if(o===it.v)c='ok';else if(o===r.v)c='no'}return `<button class="alt ${c}" data-a="prazo" data-v="${esc(o)}" ${r?'disabled':''}>${esc(o)}</button>`}).join('')}</div>
+ ${r?`<div class="fb ${r.ok?'':'erro'}">${mini(r.ok)}<b>${r.ok?'Isso!':'Não.'}</b> O prazo é <b>${esc(it.v)}</b>. Fonte: ${esc(it.lei)}.</div>
+ <div class="acts"><button class="btn full" data-a="prox">${j.pos+1<j.itens.length?'Próximo':'Ver resultado'}</button></div>`:''}</section>`;
+}
+
+function pares(){
+ const j=ui.jogo,set=PARES.find(s=>s.id===j.set);
+ const opts=PARES.map(s=>`<option value="${s.id}" ${s.id===j.set?'selected':''}>${esc(s.t)}</option>`).join('');
+ const total=j.p.length,feitos=Object.keys(j.feitos).length;
+ if(feitos===total){
+  if(!j.fim){j.fim=true;j.xp=10+Math.max(0,10-2*j.erros);registrar(j.erros===0,j.xp,null)}
+  return `<label class="lbl" for="setp">Tema</label><select id="setp">${opts}</select>`+fim(total,total,j.xp,`<p class="aviso">${j.erros?j.erros+' tentativa'+(j.erros>1?'s':'')+' errada'+(j.erros>1?'s':''):'Sem nenhum erro.'}</p>`);
+ }
+ const b=(lado,i,txt)=>{const id=lado+i,ok=lado==='e'?j.feitos[i]!=null:Object.values(j.feitos).includes(i);
+  let c=ok?'ok':'';if(j.sel===id)c='sel';if(j.flash&&j.flash.includes(id))c='no';
+  return `<button class="alt ${c}" data-a="par" data-v="${id}" ${ok?'disabled':''}>${esc(txt)}</button>`};
+ return `<label class="lbl" for="setp">Tema</label><select id="setp">${opts}</select>
+ <section class="card"><div class="qhead"><span>Ligue os pares · ${esc(set.t)}</span><span>${feitos} de ${total}</span></div>
+ <p class="aviso" style="margin:8px 0 0">Toque num item da esquerda e depois no par dele à direita.</p>
+ <div class="pares"><div class="col">${j.esq.map(i=>b('e',i,j.p[i][0])).join('')}</div><div class="col">${j.dir.map(i=>b('d',i,j.p[i][1])).join('')}</div></div></section>`;
+}
+function clicarPar(id){
+ const j=ui.jogo;if(!j||j.tipo!=='pares'||j.flash)return;
+ const lado=id[0],i=Number(id.slice(1));
+ if(lado==='e'){j.sel=j.sel===id?null:id;render();return}
+ if(!j.sel){toast('Primeiro toque num item da esquerda.');return}
+ const e=Number(j.sel.slice(1));
+ if(e===i){j.feitos[e]=i;j.sel=null;render()}
+ else{j.erros++;j.flash=[j.sel,id];render();setTimeout(()=>{j.flash=null;j.sel=null;render()},650)}
+}
+
+function opcoes(){
+ const o=[['','Tudo (Específicos e Legislação)'],['esp','Só Específicos'],['leg','Só Legislação'],['erradas','Refazer as que errei']];
+ return o.map(([v,t])=>`<option value="${v}" ${ui.filtro===v?'selected':''}>${t}</option>`).join('')+
+ ['esp','leg'].map(a=>`<optgroup label="${a==='esp'?'Específicos':'Legislação'}">`+TOP.filter(t=>t.a===a).map(t=>`<option value="${t.id}" ${ui.filtro===t.id?'selected':''}>${esc(t.t)}</option>`).join('')+'</optgroup>').join('');
+}
+function montarFila(){
+ const f=ui.filtro;let qs=todasQs();
+ if(f==='erradas')qs=qs.filter(q=>S.resp[q.id]&&!S.resp[q.id].ok);
+ else if(f==='esp'||f==='leg')qs=qs.filter(q=>TOPM[q.top].a===f);
+ else if(f)qs=qs.filter(q=>q.top===f);
+ const nao=qs.filter(q=>!S.resp[q.id]),sim=qs.filter(q=>S.resp[q.id]);
+ ui.fila=(f==='erradas'?mix(qs):mix(nao).concat(mix(sim))).map(q=>q.id).slice(0,10);ui.pos=0;ui.vista={};ui.qac=0;ui.qxp=0;
+}
+function questoes(){
+ let h=`<label class="lbl" for="filtro">Tema</label><select id="filtro">${opcoes()}</select>`;
+ const mapa=Object.fromEntries(todasQs().map(q=>[q.id,q]));
+ ui.fila=ui.fila.filter(id=>mapa[id]);
+ if(!ui.fila.length)return h+`<div class="card vazio">${ui.filtro==='erradas'?'Nenhuma questão errada para refazer. Bom sinal.':'Ainda não há questões deste tópico.'}<div class="acts" style="justify-content:center"><button class="btn br" data-a="gemini">Treinar este tópico no Gemini</button></div></div>`;
+ if(ui.pos>=ui.fila.length){const a=ui.fila.filter(id=>ui.vista[id]===mapa[id].g).length;return h+fim(a,ui.fila.length,ui.qxp||0)}
+ const q=mapa[ui.fila[ui.pos]],r=ui.vista[q.id];
+ const alts=q.ce?[['Certo','Certo'],['Errado','Errado']]:q.al;
+ h+=`<section class="card q"><div class="qhead"><span>${ui.pos+1} de ${ui.fila.length}</span><span>${esc(TOPM[q.top].t)}</span></div>
+ <div class="src" style="margin-top:8px"><span class="tag">Questão real</span>${esc(q.src||q.tema)}${q.conf?' · gabarito: conferir na fonte':''}</div>
+ ${q.en.map(p=>`<p>${esc(p)}</p>`).join('')}
+ <div class="${q.ce?'ce':'alts'}">${alts.map(([v,t])=>{let c='';if(r){if(v===q.g)c='ok';else if(v===r)c='no'}
+  return `<button class="alt ${c}" data-a="resp" data-v="${esc(v)}" ${r?'disabled':''}>${q.ce?'':`<b>${v}</b>`}<span>${esc(t)}</span></button>`}).join('')}</div>
+ ${r?`<div class="fb ${r===q.g?'':'erro'}">${mini(r===q.g)}<b>${r===q.g?'Acertou!':'Errou. Você marcou '+esc(r)+'.'}</b> Gabarito: <b>${esc(q.g)}</b>. ${esc(q.ex)}</div>
+ <div class="acts"><button class="btn full" data-a="prox">${ui.pos+1<ui.fila.length?'Próxima':'Ver resultado'}</button></div>`:''}</section>`;
+ return h;
+}
+
+function papo(){
+ const opts=`<option value="">Geral (Específicos e Legislação)</option>`+['esp','leg'].map(a=>`<optgroup label="${a==='esp'?'Específicos':'Legislação'}">`+TOP.filter(x=>x.a===a).map(x=>`<option value="${x.id}" ${ui.papoTop===x.id?'selected':''}>${esc(x.t)}</option>`).join('')+'</optgroup>').join('');
+ return `<div class="sec"><h2>Papo</h2><span>com o Gemini</span></div>
+ <label class="lbl" for="ptop">Tema da conversa</label><select id="ptop">${opts}</select>
+ <div class="card vazio">${prisma('w2',80,110)}<p>Toque no botão abaixo para copiar o resumo do seu progresso e abrir o Gemini pronto para conversar por voz.</p>
+ <div class="acts" style="justify-content:center"><button class="btn" data-a="gemini">Conversar no Gemini</button></div></div>`;
+}
+
+function textoGemini(){
+ const f=fracos(),t=TOPM[ui.papoTop];
+ const est=TOP.filter(x=>S.trilha[x.id]?.s).map(x=>x.t);
+ let s=`Sou o Felipe e estudo para o concurso IFG TAE, cargo Assistente em Administração, banca Instituto AOCP, prova objetiva em 14/02/2027 (Conhecimentos Específicos e Legislação).
+Quero praticar por voz com você. Faça perguntas orais curtas, uma por vez, no estilo da banca. Espere minha resposta, diga se acertei e explique a pegadinha em poucas frases. Cite artigo de lei só quando tiver certeza.`;
+ if(t)s+=`\nTema de hoje: ${t.t} (${t.d}).`;
+ if(f.topicos.length)s+=`\nTemas em que estou errando mais: ${f.topicos.join('; ')}.`;
+ if(f.itens.length)s+=`\nPontos que errei nos jogos: ${f.itens.join('; ')}.`;
+ if(!t&&!f.topicos.length&&!f.itens.length)s+=`\nTemas que já estudei: ${est.join('; ')||'ainda nenhum; comece pela Lei 8.112 (provimento, posse e exercício)'}.`;
+ return s;
+}
+async function abrirGemini(){
+ const txt=textoGemini();let copiou=false;
+ try{await navigator.clipboard.writeText(txt);copiou=true}catch(e){}
+ const d=document.getElementById('dlg');
+ d.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="card">
+ <h2 id="gt" style="font-size:20px">Levar para o Gemini</h2>
+ <p class="aviso">${copiou?'O texto abaixo já foi copiado.':'Copie o texto abaixo.'} Abra o Gemini, cole e envie. Depois toque no botão de conversa por voz para continuar falando.</p>
+ <textarea id="gtx" readonly style="min-height:180px;font-size:14px">${esc(txt)}</textarea>
+ <div class="acts"><a class="btn" href="${GEMINI}" target="_blank" rel="noopener">Abrir o Gemini</a><button class="btn br" id="gcp">Copiar de novo</button><button class="btn gh" id="gfe">Fechar</button></div></div></div>`;
+ d.querySelector('#gfe').onclick=()=>{d.innerHTML=''};
+ d.querySelector('#gcp').onclick=async()=>{const ta=d.querySelector('#gtx');try{await navigator.clipboard.writeText(ta.value);toast('Copiado.')}catch(e){ta.focus();ta.select();toast('Selecionei o texto: copie pelo menu do celular.')}};
+ d.querySelector('#gfe').focus();
+}
+
+function mais(){
+ const n=Object.keys(S.resp).length,g=Object.keys(S.ger).length;
+ return `<div class="sec"><h2>Mais</h2></div>
+ <section class="card"><h3>Onde fica seu progresso</h3><p class="aviso">Fica salvo neste navegador/aparelho. Use o backup para transferir entre celular e computador.</p>
+ <p class="aviso">${n} questões respondidas · ${Object.keys(S.trilha).length} tópicos marcados · ${g} pacote${g===1?'':'s'} extra · ${xpTotal()} XP</p>
+ <div class="acts"><button class="btn" data-a="copiar">Copiar backup</button></div>
+ <p class="nota">Cole num bloco de notas ou mande para você mesmo no WhatsApp.</p></section>
+ <section class="card"><h3>Importar backup</h3><p class="aviso">Cole o texto do backup ou escolha um arquivo .json. Em cada item, o mais recente fica valendo.</p>
+ <textarea id="imp" aria-label="Texto do backup" placeholder='{"app":"ifg-tae", ...}' style="min-height:110px;font-size:13px"></textarea>
+ <input type="file" id="arq" accept=".json,application/json,text/plain" style="margin-top:10px;font-size:14px">
+ <div class="acts"><button class="btn br" data-a="importar">Importar</button></div></section>
+ <section class="card flat"><h3>Recomeçar</h3><p class="aviso">Apaga respostas, XP e erros guardados. A trilha continua.</p>
+ <div class="acts"><button class="btn br" data-a="zerar">Zerar progresso dos jogos</button></div></section>
+ <section class="card flat"><h3>Materiais</h3><p class="aviso"><a href="${DRIVE_PASTA}" target="_blank" rel="noopener">Pasta de estudos no Drive</a> · <a href="${MAPAS}" target="_blank" rel="noopener">Mapas IFG TAE da Shirley</a></p></section>`;
+}
+
+function render(){
+ pararTimer();nav();xpHead();
+ const v={inicio,trilha,jogos,papo,mais}[ui.tab]||inicio;
+ const app=document.getElementById('app');
+ app.dataset.ready='1';
+ app.innerHTML=v();
+ iniciarTimer();
+ if(location.hash.slice(1)!==ui.tab)history.replaceState(null,'','#'+ui.tab);
+}
+function irPara(tab){if(ui.tab!==tab&&ui.jogo&&ui.jogo.tipo==='rel')ui.jogo.t0=null;ui.tab=tab;render();scrollTo(0,0)}
+function confirmar(txt,sim){
+ const d=document.getElementById('dlg');
+ d.innerHTML=`<div class="dlg" role="dialog" aria-modal="true"><div class="card"><p style="margin-top:0">${esc(txt)}</p><div class="acts"><button class="btn" id="dsim">${esc(sim)}</button><button class="btn br" id="dnao">Cancelar</button></div></div></div>`;
+ return new Promise(res=>{d.querySelector('#dsim').onclick=()=>{d.innerHTML='';res(true)};d.querySelector('#dnao').onclick=()=>{d.innerHTML='';res(false)};d.querySelector('#dnao').focus()});
+}
+
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=b.dataset.v;
+ if(a==='tab'){if(v==='jogos'&&ui.tab==='jogos'){pararTimer();ui.jogo=null}irPara(v)}
+ else if(a==='status'){const s=((S.trilha[v]?.s||0)+1)%3;S.trilha[v]={s,ts:Date.now()};salvar.trilha();render()}
+ else if(a==='estudar'){ui.filtro=v||'';ui.jogo={tipo:'quest'};montarFila();irPara('jogos')}
+ else if(a==='papoTop'){ui.papoTop=v;irPara('papo')}
+ else if(a==='jogo'){iniciar(v);irPara('jogos')}
+ else if(a==='sair'){pararTimer();ui.jogo=null;render();scrollTo(0,0)}
+ else if(a==='resp'){const id=ui.fila[ui.pos];if(ui.vista[id])return;const q=todasQs().find(x=>x.id===id);ui.vista[id]=v;const ok=v===q.g;S.resp[id]={v,ok,ts:Date.now()};salvar.resp();ui.qxp=(ui.qxp||0)+(ok?10:2);registrar(ok,ok?10:2,null);render()}
+ else if(a==='rel')respRel(v==='C')
+ else if(a==='prazo'){const j=ui.jogo,id=j.itens[j.pos];if(j.resp[id])return;const it=PRAZOS.find(x=>x.id===id),ok=v===it.v;j.resp[id]={v,ok};if(ok){j.ac++;j.xp+=5}registrar(ok,ok?5:0,id);render()}
+ else if(a==='par')clicarPar(v)
+ else if(a==='prox'){if(ui.jogo&&ui.jogo.tipo!=='quest'){ui.jogo.pos++;ui.jogo.t0=null}else ui.pos++;render();document.querySelector('.q,.vazio')?.scrollIntoView({block:'start'})}
+ else if(a==='prisma')pular(b);
+ else if(a==='gemini')abrirGemini();
+ else if(a==='copiar'){const txt=JSON.stringify({app:'ifg-tae',versao:2,em:Date.now(),...S});
+  try{await navigator.clipboard.writeText(txt);toast('Backup copiado. Cole onde quiser guardar.')}catch(err){const ta=document.getElementById('imp');ta.value=txt;ta.focus();ta.select();toast('Não deu para copiar sozinho: o backup está na caixa de importar, selecionado.')}}
+ else if(a==='importar'){let txt=document.getElementById('imp').value.trim();const f=document.getElementById('arq').files[0];if(!txt&&f)txt=await f.text();
+  let d;try{d=JSON.parse(txt)}catch(err){toast('Esse texto não é um backup válido.');return}
+  if(!d||d.app!=='ifg-tae'){toast('Esse texto não é um backup deste app.');return}
+  if(!await confirmar('Importar este backup? Em cada item, o mais recente fica valendo.','Importar'))return;
+  S.trilha=mergeTs(S.trilha,d.trilha||{});S.resp=mergeTs(S.resp,d.resp||{});S.dias=mergeDias(S.dias,d.dias||{});S.miss=mergeTs(S.miss,d.miss||{});
+  if(Array.isArray(d.papo)&&d.papo.length&&!S.papo.length)S.papo=d.papo;
+  for(const k in (d.ger||{}))if(!S.ger[k])S.ger[k]=d.ger[k];
+  salvar.trilha();toast('Backup importado.');render()}
+ else if(a==='zerar'){if(!await confirmar('Apagar respostas, XP e erros guardados? Isso não tem volta, a menos que você tenha um backup.','Zerar progresso'))return;
+  S.resp={};S.dias={};S.miss={};salvar.resp();toast('Progresso dos jogos zerado.');render()}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='filtro'){ui.filtro=e.target.value;montarFila();render()}
+ else if(e.target.id==='setp'){novoPares(e.target.value);render()}
+ else if(e.target.id==='ptop'){ui.papoTop=e.target.value}
+});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(NOMES[h]&&h!==ui.tab)irPara(h)});
+
+const h0=location.hash.slice(1);if(NOMES[h0])ui.tab=h0;
+render();
+}
+</script>
+</body>
+</html>
