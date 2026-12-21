@@ -175,6 +175,7 @@ const PROVA = new Date(2027, 1, 14);
 const DRIVE_PASTA = 'https://drive.google.com/drive/folders/1nuc0FsA6APVJmGsyBYF8o3WZDw0SW7iG';
 const MAPAS = 'https://claude.ai/artifact/3CaHUTUF35cjPnTx9b7uW1';
 const GEMINI = 'https://gemini.google.com/app';
+const PODCAST = 'https://notebooklm.link.google/BGUwFROqjjE8';
 
 const TOP = [
  {id:'e1',a:'esp',t:'Comunicações oficiais',d:'Redação oficial, atos normativos, comunicações e formas de tratamento.',link:DRIVE_PASTA,linkLabel:'Port + Redação Oficial · Simplificada 15'},
@@ -412,7 +413,7 @@ function prisma(humor,tam,disco){
   hop:'<path d="M47 61 q5 -6 10 0 M63 61 q5 -6 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M54 70 q6 8 12 0 z" fill="#fff"/>',
   party:'<path d="M47 61 q5 -6 10 0 M63 61 q5 -6 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M53 69 q7 10 14 0 z" fill="#fff"/>',
   sad:'<g class="ol"><ellipse cx="52" cy="62" rx="5" ry="3.4" fill="#fff"/><ellipse cx="68" cy="62" rx="5" ry="3.4" fill="#fff"/><circle cx="52" cy="63.2" r="2.2" fill="#0B0D14"/><circle cx="68" cy="63.2" r="2.2" fill="#0B0D14"/></g><path d="M55 76 q5 -4 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>',
-  think:'<g class="ol"><ellipse cx="52" cy="60" rx="5" ry="6" fill="#fff"/><ellipse cx="68" cy="60" rx="5" ry="6" fill="#fff"/><circle cx="54" cy="57.5" r="2.5" fill="#0B0D14"/><circle cx="70" cy="57.5" r="2.5" fill="#0B0D14"/></g><path d="M57 73 h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+  think:'<g class="ol"><ellipse cx="52" cy="60" rx="5" ry="6" fill="#fff"/><ellipse cx="68" cy="60" rx="5" ry="6" fill="#fff"/><circle cx="54" cy="57.5" r="2.5" fill="#0B0D14"/><circle cx="70" cy="57.5" r="2.5" fill="#0B0D14"/></g><path d="M57 73 h6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>'
  }[humor]||'<g class="ol"><ellipse cx="52" cy="60" rx="5" ry="6" fill="#fff"/><ellipse cx="68" cy="60" rx="5" ry="6" fill="#fff"/><circle cx="53.4" cy="61" r="2.5" fill="#0B0D14"/><circle cx="69.4" cy="61" r="2.5" fill="#0B0D14"/></g><path d="M55 71 q5 4.5 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>';
  const svg=`<svg class="pr ${humor}" viewBox="0 0 120 140" width="${tam}" height="${Math.round(tam*140/120)}" aria-hidden="true">
  <defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="90" y2="0"><stop offset="0" stop-color="#FF3B4E"/><stop offset=".18" stop-color="#FF9A2E"/><stop offset=".36" stop-color="#FFE14A"/><stop offset=".54" stop-color="#3FE08A"/><stop offset=".72" stop-color="#3AA8FF"/><stop offset=".88" stop-color="#8B5CFF"/><stop offset="1" stop-color="#FF5CC8"/></linearGradient>
@@ -494,7 +495,7 @@ function inicio(){
  <div class="lvl" aria-hidden="true"><i style="width:${(x%XPN)*100/XPN}%"></i></div></section>
  <section class="card chart"><div class="hrow"><h2>Acertos por semana</h2><span class="lbl">${tot.n} respostas</span></div>${grafico()}</section>
  <section class="card">${prox?`<div class="lbl">Próximo tópico da trilha</div><h2 style="font-size:20px;margin-top:4px">${esc(prox.t)}</h2><p class="aviso" style="margin:4px 0 0">${esc(prox.d)}</p>`:'<h2 style="font-size:20px">Trilha completa</h2><p class="aviso">Agora é revisar e jogar.</p>'}
- <div class="acts"><button class="btn" data-a="tab" data-v="jogos">Jogar agora</button><button class="btn br" data-a="gemini">Levar para o Gemini</button></div></section>
+ <div class="acts"><button class="btn" data-a="tab" data-v="jogos">Jogar agora</button><a class="btn br" href="${PODCAST}" target="_blank" rel="noopener">Ouvir podcast</a><button class="btn gh" data-a="gemini">Levar para o Gemini</button></div></section>
  <section class="card flat"><div class="lbl" style="margin-bottom:4px">Como a prova pesa</div>
  <div class="stat"><span><b>Específicos</b> · 20 questões, peso 3</span><span>60 pts · mín. 39</span></div>
  <div class="stat"><span><b>Legislação</b> · 10 questões, peso 1</span><span>10 pts · mín. 5</span></div>
@@ -690,7 +691,7 @@ function mais(){
  <div class="acts"><button class="btn br" data-a="importar">Importar</button></div></section>
  <section class="card flat"><h3>Recomeçar</h3><p class="aviso">Apaga respostas, XP e erros guardados. A trilha continua.</p>
  <div class="acts"><button class="btn br" data-a="zerar">Zerar progresso dos jogos</button></div></section>
- <section class="card flat"><h3>Materiais</h3><p class="aviso"><a href="${DRIVE_PASTA}" target="_blank" rel="noopener">Pasta de estudos no Drive</a> · <a href="${MAPAS}" target="_blank" rel="noopener">Mapas IFG TAE da Shirley</a></p></section>`;
+ <section class="card flat"><h3>Materiais</h3><p class="aviso"><a href="${DRIVE_PASTA}" target="_blank" rel="noopener">Pasta de estudos no Drive</a> · <a href="${MAPAS}" target="_blank" rel="noopener">Mapas IFG TAE da Shirley</a> · <a href="${PODCAST}" target="_blank" rel="noopener">Podcast no NotebookLM</a></p></section>`;
 }
 
 function render(){
